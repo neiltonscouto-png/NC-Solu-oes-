@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'br.com.ncsolucoes.gestao'
+ compileSdk 36
+ defaultConfig { applicationId 'br.com.ncsolucoes.gestao'; minSdk 23; targetSdk 36; versionCode 1; versionName '1.0' }
+ sourceSets { main { assets.srcDirs = ["$buildDir/generated/web"] } }
+}
+tasks.register('copyWeb', Copy) { from(rootProject.projectDir.parentFile) { include 'index.html','manifest.webmanifest','icon.svg','sw.js' }; into "$buildDir/generated/web" }
+tasks.named('preBuild').configure { dependsOn 'copyWeb' }
